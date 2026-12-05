@@ -11,7 +11,7 @@
     {
       "name": "metacognitive-guard",
       "description": "Cognitive amplification stack: epistemic hooks, competitive review, commit integrity checks, and deep-thinking agents.",
-      "version": "0.7.5",
+      "version": "0.7.6",
       "source": "./plugins/metacognitive-guard"
     },
     {
@@ -29,7 +29,7 @@
     {
       "name": "exodia",
       "description": "Multi-agent workflow orchestration (7 commands + 2 skills: eight-gates, hades): fix, tournament, mega-swarm, deep-think, batch-implement, red-blue-review, baryon-mode. Hades, eight-gates, and red-blue-review use Teams API for reactive collaboration.",
-      "version": "3.0.2",
+      "version": "3.0.3",
       "source": "./plugins/exodia"
     },
     {

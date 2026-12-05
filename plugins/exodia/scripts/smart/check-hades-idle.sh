@@ -20,7 +20,7 @@ else
 fi
 
 # Only gate eliminators — auditors and verifiers idle freely
-if ! echo "$TEAMMATE" | grep -q "smart-elim"; then
+if ! grep -q "smart-elim" <<< "$TEAMMATE"; then
     exit 0
 fi
 

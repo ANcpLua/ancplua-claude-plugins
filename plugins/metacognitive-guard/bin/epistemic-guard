@@ -86,11 +86,14 @@ esac
 # =============================================================================
 # DANGER PATTERN DETECTION
 # =============================================================================
+# grep reads "$CONTENT" from a here-string, not a pipe: under pipefail, grep -q
+# exiting on an early match kills the writer with SIGPIPE and the match reads as
+# a miss, so large content passed the guard (ShellCheck SC2337).
 
 # .NET 10 version hallucination
 # NOTE: .{0,15} limits match proximity to prevent false positives from NuGet
 # prerelease versions (e.g., 1.0.0-preview.260304.1) on the same line
-if echo "$CONTENT" | grep -qiE "\.NET 10.{0,15}(preview|not.{0,15}(released|LTS|available))|\.NET 10 is still|net9\.0"; then
+if grep -qiE "\.NET 10.{0,15}(preview|not.{0,15}(released|LTS|available))|\.NET 10 is still|net9\.0" <<< "$CONTENT"; then
     cat << 'EOF'
 {
   "hookSpecificOutput": {
@@ -107,7 +110,7 @@ fi
 if [[ "$IS_DOCS" == false ]]; then
 
 # DateTime.Now/UtcNow (banned API)
-if echo "$CONTENT" | grep -qE 'DateTime\.(Now|UtcNow)|DateTimeOffset\.(Now|UtcNow)'; then
+if grep -qE 'DateTime\.(Now|UtcNow)|DateTimeOffset\.(Now|UtcNow)' <<< "$CONTENT"; then
     cat << 'EOF'
 {
   "hookSpecificOutput": {
@@ -121,7 +124,7 @@ EOF
 fi
 
 # object lock (banned pattern)
-if echo "$CONTENT" | grep -qE 'object\s+_?lock\s*='; then
+if grep -qE 'object\s+_?lock\s*=' <<< "$CONTENT"; then
     cat << 'EOF'
 {
   "hookSpecificOutput": {
@@ -135,7 +138,7 @@ EOF
 fi
 
 # Newtonsoft.Json (banned dependency)
-if echo "$CONTENT" | grep -qE 'Newtonsoft\.Json|JsonConvert\.'; then
+if grep -qE 'Newtonsoft\.Json|JsonConvert\.' <<< "$CONTENT"; then
     cat << 'EOF'
 {
   "hookSpecificOutput": {
@@ -152,7 +155,7 @@ fi
 # Matches positional literals and named literal millisecondsDelay arguments:
 # Task.Delay(1000) / Task.Delay(millisecondsDelay: 1000). Does NOT match the recommended
 # Task.Delay(TimeSpan.From..., TimeProvider.System) or timeProvider.Delay(...) forms.
-if echo "$CONTENT" | grep -qE 'Task\.Delay\(\s*([0-9]|millisecondsDelay\s*:\s*[0-9])'; then
+if grep -qE 'Task\.Delay\(\s*([0-9]|millisecondsDelay\s*:\s*[0-9])' <<< "$CONTENT"; then
     cat << 'DELAY_EOF'
 {
   "hookSpecificOutput": {

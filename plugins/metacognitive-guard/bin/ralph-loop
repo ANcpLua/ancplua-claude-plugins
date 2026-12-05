@@ -48,22 +48,25 @@ emit() {
 # =============================================================================
 # ANTIPATTERN DETECTION — high signal, low false-positive
 # =============================================================================
+# grep reads "$CONTENT" from a here-string, not a pipe: under pipefail, grep -q
+# exiting on an early match kills the writer with SIGPIPE and the match reads as
+# a miss, so large writes skipped their principle (ShellCheck SC2337).
 
 # 1. Band-aid markers: TODO/FIXME/HACK/WORKAROUND/KLUDGE
 #    Signal: deferring root cause work
-if printf '%s\n' "$CONTENT" | grep -qiE '\b(TODO|FIXME|HACK|WORKAROUND|XXX|KLUDGE)\b'; then
+if grep -qiE '\b(TODO|FIXME|HACK|WORKAROUND|XXX|KLUDGE)\b' <<< "$CONTENT"; then
   emit "Ralph: Fix root causes, not symptoms — you just wrote a band-aid marker. Five Whys before moving on."
 fi
 
 # 2. Warning/lint suppressions: sweeping problems under the rug
 #    Signal: suppressing instead of understanding
-if printf '%s\n' "$CONTENT" | grep -qE '@SuppressWarnings|#pragma warning disable|eslint-disable|@ts-ignore|@ts-expect-error|# noqa|# type: ignore|# noinspection|// ReSharper disable'; then
+if grep -qE '@SuppressWarnings|#pragma warning disable|eslint-disable|@ts-ignore|@ts-expect-error|# noqa|# type: ignore|# noinspection|// ReSharper disable' <<< "$CONTENT"; then
   emit "Ralph: Understand why before moving on — don't suppress warnings, fix the underlying issue. What is the warning telling you?"
 fi
 
 # 3. Catch-all exception handling: silent failure factory
 #    Signal: hiding errors instead of handling them
-if printf '%s\n' "$CONTENT" | grep -qE 'catch\s*\(\s*(Exception|Error)\s|catch\s*\(\s*\)|except\s*:|except\s+Exception\b|rescue\s*$|rescue\s+=>'; then
+if grep -qE 'catch\s*\(\s*(Exception|Error)\s|catch\s*\(\s*\)|except\s*:|except\s+Exception\b|rescue\s*$|rescue\s+=>' <<< "$CONTENT"; then
   emit "Ralph: Fail loud and immediately — catch-all exception handling hides bugs. Be specific about what you catch and why."
 fi
 
@@ -76,7 +79,7 @@ fi
 
 # 5. Empty catch/error blocks: swallowing failures silently
 #    Signal: log-and-continue or ignore-and-pray
-if printf '%s\n' "$CONTENT" | grep -qE 'catch\s*\([^)]*\)\s*\{\s*\}|except[^:]*:\s*pass|rescue\s*;\s*end'; then
+if grep -qE 'catch\s*\([^)]*\)\s*\{\s*\}|except[^:]*:\s*pass|rescue\s*;\s*end' <<< "$CONTENT"; then
   emit "Ralph: Fail loud and immediately — empty catch block swallows errors. At minimum log the error. Better: handle it properly."
 fi
 
