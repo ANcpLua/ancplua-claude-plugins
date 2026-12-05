@@ -56,7 +56,7 @@ else
   # plugins (top dir only — excludes cc-plugin-eval/fixtures/** test corpus) with
   # a change under a behavior-bearing directory
   plugins=$(printf '%s\n' "$changed" \
-    | sed -nE 's#^plugins/([^/]+)/(hooks|scripts|agents|commands|skills)/.*#\1#p' \
+    | sed -nE 's#^plugins/([^/]+)/(hooks|scripts|agents|commands|skills|bin)/.*#\1#p' \
     | sort -u)
   [ -z "$plugins" ] && info "no plugin behavioral files changed vs $base"
   for p in $plugins; do

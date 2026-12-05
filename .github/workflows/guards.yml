@@ -1,6 +1,8 @@
 name: Guards
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -16,7 +18,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # version-bump guard diffs against the PR base
+          fetch-depth: 0 # version-bump guard diffs against the PR base or the commit before the push
 
       - name: Run guards
-        run: bash .github/scripts/guards.sh "origin/${{ github.base_ref }}"
+        run: bash .github/scripts/guards.sh "${{ github.event_name == 'push' && github.event.before || (github.base_ref && format('origin/{0}', github.base_ref) || '') }}"
