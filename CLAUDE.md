@@ -43,7 +43,7 @@ path fails recent CLIs with `<field>: Invalid input`.
 2. Register it in `.claude-plugin/marketplace.json`. Each entry needs `name`,
    `source` (`./plugins/<name>`), `description`.
 3. **Bump the plugin's `version`** on any behavioral change (see next section).
-4. Validate, commit, open a PR.
+4. Validate, commit to `main`, and push at once (no PR required since 2026-12-05; as of 2026-12-07 GitHub branch protection on `main` blocks force-pushes and deletions, with `enforce_admins: false` and no required PR reviews).
 
 ## Version bumps reach the cache; edits don't
 
@@ -77,7 +77,7 @@ find . -path '*/.claude-plugin/plugin.json' -print0 \
   | xargs -0 -I{} jq -e '.name and .version and .description' {} >/dev/null
 ```
 
-PRs are reviewed by three independent bots: Claude, Copilot, CodeRabbit. Any of
+When a pull request is open (for example from Renovate, Dependabot, or an explicit review request), it is reviewed by three independent bots: Claude, Copilot, CodeRabbit. Any of
 them may produce or implement fixes. If a review comment cannot be posted inline
 because it is outside the PR diff, translate it into a concrete source task:
 target file, line or symbol when possible, plus the behavior to change. Do not
@@ -90,7 +90,7 @@ strong signal and converge on the common root cause.
 - Less code is better; remove unused now. Prefer boring over clever.
 - Fix the root cause, not one instance — understand *why* before changing.
 - Fail loudly; silent failures are debugging nightmares.
-- Document non-obvious decisions in the PR description, not just the commit.
+- Document non-obvious decisions in the commit message (and in the PR description when a PR is used).
 
 ## Keep the mirrors in sync
 
