@@ -72,7 +72,6 @@ ancplua-claude-plugins/
 │   ├── dependabot.yml           # Dependency update config
 │   └── workflows/
 │       ├── ci.yml               # Main CI
-│       ├── auto-merge.yml       # Native auto-merge for claude/ branches
 │       └── claude.yml           # Claude Code action — runs on @claude mentions
 │
 ├── plugins/                     # 13 plugins — see .claude-plugin/marketplace.json
@@ -371,6 +370,10 @@ All AIs review the same things in this repo:
 7. **No C# code** - No MCP server implementations
 
 ### 9.7 Auto-Merge Tiers
+
+As of 2026-12-08 no workflow in this repository enables auto-merge: `auto-merge.yml` was removed,
+because `main` has no required status check and auto-merge then merges before CI ran. The tiers
+below describe the intended policy, not something a workflow enforces.
 
 | Tier  | Condition                                     | Action                |
 |-------|-----------------------------------------------|-----------------------|

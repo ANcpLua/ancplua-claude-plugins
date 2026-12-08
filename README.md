@@ -79,9 +79,6 @@ Tri-AI review system: Claude, Copilot, and CodeRabbit review PRs independently.
 
 Two workflows drive PR automation:
 
-- **`.github/workflows/auto-merge.yml`** — enables native GitHub auto-merge (squash) for
-  Claude-authored PRs (`claude/` branches) from this repo. Renovate enables its own
-  native auto-merge, so it needs no entry here.
 - **`.github/workflows/claude.yml`** — runs the Claude Code action on `@claude` mentions in
   issues, pull-request reviews, and comments.
 

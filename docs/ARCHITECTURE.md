@@ -28,7 +28,6 @@ ancplua-claude-plugins/
 │   ├── copilot-instructions.md  # Copilot Coding Agent instructions
 │   ├── dependabot.yml           # Dependency update config
 │   └── workflows/
-│       ├── auto-merge.yml       # Native GitHub auto-merge for claude/ branches
 │       ├── ci.yml               # Main CI (JSON/plugin/marketplace/SKILL validation, shellcheck, markdownlint, actionlint)
 │       └── claude.yml           # Claude Code action — runs on @claude mentions in issues, PR reviews, comments
 │
@@ -150,7 +149,6 @@ No real-time communication between AI systems.
 |-------|------|---------|
 | CI | `ci.yml` | Automated validation |
 | Review | `claude.yml` | AI-assisted review |
-| Merge | `auto-merge.yml` | Tiered auto-merge |
 
 ---
 

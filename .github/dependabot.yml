@@ -1,7 +1,6 @@
 version: 2
 
 # Dependabot configuration for ancplua-claude-plugins
-# Auto-merge is handled by .github/workflows/auto-merge.yml
 
 updates:
   # GitHub Actions - group all action updates together
