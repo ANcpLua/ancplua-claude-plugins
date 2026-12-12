@@ -772,7 +772,8 @@ export async function runBenchmark(targetPath, options = {}) {
       if (finalMessage) {
         await writeText(finalMessagePath, finalMessage);
       }
-      const claudeSucceeded = claudeRun.code === 0 && telemetry.finalStatus !== "failed";
+      // Exit 0 alone proves nothing: `claude -p` exits 0 after a usage limit. A run counts once its stream ends cleanly.
+      const claudeSucceeded = claudeRun.code === 0 && telemetry.finalStatus === "completed";
       const verifiersPassed = verifierResults.every((result) => result.status === "passed");
       scenarioStatus = claudeSucceeded && verifiersPassed ? "completed" : "failed";
 

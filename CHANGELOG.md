@@ -25,6 +25,7 @@ Older pre-launch entries are summarized in the [History](#history) section.
 
 ### Changed
 
+- **`cc-plugin-eval` plugin (→ 0.2.6)**: a benchmark scenario counts as completed only when Claude Code's stream ends in a clean `result` event. `claude -p` exits 0 after a usage limit and reports it only as `is_error: true` in that event, so such a run used to pass as completed.
 - **`exodia` plugin (→ 3.0.1)**: v3.0.0 (#305) is a breaking collapse — `turbo-fix` and `fix-pipeline` fold into one arg-dispatched `/exodia:fix` (`severity P0|P1|P2|P3`, `parallelism standard|maximum`). The `deep-debugger` phantom was repointed: #300 pointed it at a real agent and deleted dead shell helpers, #302 settled it on `general-purpose` (the `deep-think-partner` slot was unfit for the debugger role). v3.0.1 (#310) corrected the `/exodia:fix` P0 invocation, agent counts, and ARCHITECTURE after the v3 collapse.
 
 ### Removed

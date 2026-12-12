@@ -215,8 +215,13 @@ export function summarizeClaudeEvents(events, ignoredLines = []) {
   }
 
   const usage = extractLatestUsage(events);
-  const completed = events.some((event) => event.type === "turn.completed");
-  const failed = turnFailed || events.some((event) => event.type === "turn.cancelled");
+  // Claude Code's stream-json ends with one `result` event and no turn.* events. A usage limit or other API
+  // error leaves exit code 0 and says so only there, as is_error true (subtype "success").
+  const results = events.filter((event) => event.type === "result");
+  const completed = events.some((event) => event.type === "turn.completed") ||
+    results.some((event) => event.is_error === false);
+  const failed = turnFailed || events.some((event) => event.type === "turn.cancelled") ||
+    results.some((event) => event.is_error === true);
 
   return {
     threadId,

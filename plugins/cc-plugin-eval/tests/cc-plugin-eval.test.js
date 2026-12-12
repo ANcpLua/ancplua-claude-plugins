@@ -1300,6 +1300,36 @@ test("benchmark run captures usage logs and generated-code analysis from a fake 
   assert.ok(payload.summary.sampleCount > 0);
 });
 
+test("benchmark run does not count a claude run that hit a usage limit at once as completed", async () => {
+  const sourcePath = path.join(fixturesRoot, "minimal-skill");
+  const tempDir = await makeTempDir("ccplug-benchlimit");
+  const skillPath = path.join(tempDir, "minimal-skill");
+  await copyDirectory(sourcePath, skillPath);
+  await initializeBenchmark(skillPath);
+
+  // Claude Code 2026-12: `claude -p` exits 0 after a usage limit; only the result event says so.
+  const payload = await runBenchmark(skillPath, {
+    configPath: path.join(skillPath, ".cc-plugin-eval", "benchmark.json"),
+    processRunner: async ({ kind }) => ({
+      code: 0,
+      signal: null,
+      durationMs: 1,
+      stdoutText: kind === "claude"
+        ? [
+            JSON.stringify({ type: "system", subtype: "init", session_id: "s1" }),
+            JSON.stringify({ type: "result", subtype: "success", is_error: true,
+              result: "API Error: 400 You have reached your specified API usage limits." }),
+          ].join("\n")
+        : kind === "claude-version" ? "claude-cli fake-test\n" : "",
+      stderrText: "",
+    }),
+  });
+
+  assert.ok(payload.summary.scenarioCount > 0);
+  assert.equal(payload.summary.completedScenarios, 0);
+  assert.equal(payload.summary.failedScenarios, payload.summary.scenarioCount);
+});
+
 // =====================================================================
 // 20. Full-plugin fixture validity
 // =====================================================================
@@ -1379,6 +1409,21 @@ test("parses claude json event streams and extracts usage plus shell activity", 
   assert.equal(summary.toolCallCount, 1);
   assert.equal(summary.shellCommandCount, 1);
   assert.equal(summary.usage.input_tokens, 101);
+});
+
+test("a claude result event sets the final status: is_error fails, a clean result completes, none stays unknown", () => {
+  const limited = summarizeClaudeEvents([
+    { type: "system", subtype: "init" },
+    { type: "result", subtype: "success", is_error: true, result: "Claude AI usage limit reached" },
+  ]);
+  const clean = summarizeClaudeEvents([
+    { type: "system", subtype: "init" },
+    { type: "result", subtype: "success", is_error: false, result: "done" },
+  ]);
+  const empty = summarizeClaudeEvents([{ type: "system", subtype: "init" }]);
+  assert.equal(limited.finalStatus, "failed");
+  assert.equal(clean.finalStatus, "completed");
+  assert.equal(empty.finalStatus, "unknown");
 });
 
 test("formats command paths with ~/.claude home shorthand", () => {
