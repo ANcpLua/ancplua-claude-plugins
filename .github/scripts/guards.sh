@@ -31,7 +31,9 @@ while IFS=$'\t' read -r name src mver; do
   else
     info "$name $pver ok"
   fi
-done < <(jq -r '.plugins[] | [.name, .source, (.version // "MISSING")] | @tsv' "$MKT")
+# Object sources (url, github) live in their own repositories and carry no local plugin.json. @tsv stops the whole
+# stream at the first object, so an entry after one would go unchecked without this select.
+done < <(jq -r '.plugins[] | select(.source | type == "string") | [.name, .source, (.version // "MISSING")] | @tsv' "$MKT")
 
 echo "== mirror-sync (CLAUDE.md vs .cursor / .windsurf copies) =="
 # Compare the shared body: from the H1 down to the closing "Keep the mirrors in
