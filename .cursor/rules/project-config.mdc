@@ -24,7 +24,8 @@ is the **contributor / dev guide**.
 ```
 .claude-plugin/marketplace.json   # Claude Code marketplace manifest (lists every plugin)
 plugins/<name>/                   # one directory per plugin (17 today)
-.github/workflows/ci.yml          # JSON + manifest validation — the only gate
+.github/workflows/ci.yml          # JSON + manifest validation, ShellCheck, hook behaviour — the only gate
+tests/hooks/                      # race-test.sh + expected.txt: three guard hooks, small and ~470 KB inputs
 automation/                       # cron cleanup runner — IGNORE for dev (see automation/policy.md)
 README.md                         # user-facing: what each plugin does + how to install
 ```
@@ -81,6 +82,9 @@ find . -name '*.json' -not -path '*/.git/*' -print0 | xargs -0 -I{} jq . {} >/de
 # every plugin.json has name/version/description
 find . -path '*/.claude-plugin/plugin.json' -print0 \
   | xargs -0 -I{} jq -e '.name and .version and .description' {} >/dev/null
+# epistemic-guard, ralph-loop and check-hades-idle.sh behave as recorded; after an
+# intended change, regenerate: bash tests/hooks/race-test.sh > tests/hooks/expected.txt
+diff -u tests/hooks/expected.txt <(bash tests/hooks/race-test.sh)
 ```
 
 When a pull request is open (for example from Renovate, Dependabot, or an explicit review request), it is reviewed by three independent bots: Claude, Copilot, CodeRabbit. Any of

@@ -1,0 +1,55 @@
+EG small-datetime: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+EG small-dto-utcnow: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+EG small-net9: EPISTEMIC GUARD: Incorrect .NET version claim. FACT: .NET  (exit=0)
+EG small-net10-preview: EPISTEMIC GUARD: Incorrect .NET version claim. FACT: .NET  (exit=0)
+EG small-net10-case: EPISTEMIC GUARD: Incorrect .NET version claim. FACT: .NET  (exit=0)
+EG small-objlock: EPISTEMIC GUARD: Banned pattern - object lock. Use Lock _l (exit=0)
+EG small-newtonsoft: EPISTEMIC GUARD: Banned dependency - Newtonsoft.Json. Use  (exit=0)
+EG small-delay-literal: EPISTEMIC GUARD: Banned pattern - Task.Delay(<literal ms>) (exit=0)
+EG small-delay-named: EPISTEMIC GUARD: Banned pattern - Task.Delay(<literal ms>) (exit=0)
+EG small-delay-ok: allow (exit=0)
+EG small-clean: allow (exit=0)
+EG small-docs-datetime: allow (exit=0)
+EG small-dash-n: allow (exit=0)
+EG small-backslash: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+RL small-todo: Ralph: Fix root causes, not symptoms — you jus (exit=0)
+RL small-todo-lower: Ralph: Fix root causes, not symptoms — you jus (exit=0)
+RL small-pragma: Ralph: Understand why before moving on — don't (exit=0)
+RL small-except: Ralph: Fail loud and immediately — catch-all e (exit=0)
+RL small-catch-ex: Ralph: Fail loud and immediately — catch-all e (exit=0)
+RL small-rescue-eol: Ralph: Fail loud and immediately — catch-all e (exit=0)
+RL small-empty-catch: Ralph: Fail loud and immediately — empty catch (exit=0)
+RL small-clean: silent (exit=0)
+RL small-docs-todo: silent (exit=0)
+RL small-151-lines: Ralph: Less code = better code — 151 lines in  (exit=0)
+HI small-auditor: exit=0 stderr=
+HI small-elim-0: exit=2 stderr=No ledger entries found. Log your deleti
+HI small-elim-3: exit=0 stderr=
+HI small-empty: exit=0 stderr=
+HI small-elim-noledger: exit=0 stderr=
+EG large-early-datetime#1: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+RL large-early-todo#1: Ralph: Fix root causes, not symptoms — you jus (exit=0)
+RL large-early-pragma#1: Ralph: Understand why before moving on — don't (exit=0)
+HI large-early-elim-0#1: exit=2 stderr=No ledger entries found. Log your deleti
+EG large-early-datetime#2: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+RL large-early-todo#2: Ralph: Fix root causes, not symptoms — you jus (exit=0)
+RL large-early-pragma#2: Ralph: Understand why before moving on — don't (exit=0)
+HI large-early-elim-0#2: exit=2 stderr=No ledger entries found. Log your deleti
+EG large-early-datetime#3: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+RL large-early-todo#3: Ralph: Fix root causes, not symptoms — you jus (exit=0)
+RL large-early-pragma#3: Ralph: Understand why before moving on — don't (exit=0)
+HI large-early-elim-0#3: exit=2 stderr=No ledger entries found. Log your deleti
+EG large-early-datetime#4: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+RL large-early-todo#4: Ralph: Fix root causes, not symptoms — you jus (exit=0)
+RL large-early-pragma#4: Ralph: Understand why before moving on — don't (exit=0)
+HI large-early-elim-0#4: exit=2 stderr=No ledger entries found. Log your deleti
+EG large-early-datetime#5: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+RL large-early-todo#5: Ralph: Fix root causes, not symptoms — you jus (exit=0)
+RL large-early-pragma#5: Ralph: Understand why before moving on — don't (exit=0)
+HI large-early-elim-0#5: exit=2 stderr=No ledger entries found. Log your deleti
+EG large-late-datetime: EPISTEMIC GUARD: Banned API - DateTime.Now/UtcNow. Use Tim (exit=0)
+EG large-clean: allow (exit=0)
+RL large-late-todo: Ralph: Fix root causes, not symptoms — you jus (exit=0)
+RL large-clean: Ralph: Less code = better code — 20000 lines i (exit=0)
+HI large-late-elim-0: exit=2 stderr=No ledger entries found. Log your deleti
+HI large-noelim: exit=0 stderr=

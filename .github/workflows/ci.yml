@@ -116,11 +116,11 @@ jobs:
 
             # Extract frontmatter and check for name field
             FRONTMATTER=$(sed -n '1,/^---$/p' "$file" | tail -n +2 | head -n -1)
-            if ! echo "$FRONTMATTER" | grep -q "^name:"; then
+            if ! grep -q "^name:" <<< "$FRONTMATTER"; then
               echo "::error file=$file::Missing 'name' in frontmatter"
               ERRORS=$((ERRORS + 1))
             fi
-            if ! echo "$FRONTMATTER" | grep -q "^description:"; then
+            if ! grep -q "^description:" <<< "$FRONTMATTER"; then
               echo "::error file=$file::Missing 'description' in frontmatter"
               ERRORS=$((ERRORS + 1))
             fi
@@ -145,6 +145,25 @@ jobs:
         with:
           scandir: '.'
           severity: warning
+
+  hook-behaviour:
+    name: Hook behaviour
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # epistemic-guard, ralph-loop and check-hades-idle.sh on small and ~470 KB inputs, against the recorded output
+      - name: Compare guard hooks with tests/hooks/expected.txt
+        run: |
+          bash tests/hooks/race-test.sh > "$RUNNER_TEMP/race-test.txt"
+          diff -u tests/hooks/expected.txt "$RUNNER_TEMP/race-test.txt"
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            echo "::error::tests/hooks/race-test.sh left changes in the checkout"
+            exit 1
+          fi
 
   markdown-lint:
     name: Markdown Lint
