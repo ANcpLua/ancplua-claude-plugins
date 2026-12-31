@@ -1,5 +1,10 @@
 # ancplua-claude-plugins
 
+> **Archived on 2026-12-31.** Most of what these plugins did in the summer of 2026 is built into Claude Code by now:
+> `/code-review`, `/simplify`, `/deep-research`, `/batch`, `/ship` and `claude plugin eval`. Everything here can still be
+> read, forked and installed, but nobody maintains it any more. What is maintained lives in
+> [ANcpLua/claude-skills](https://github.com/ANcpLua/claude-skills), and half a page of `nihil` with it. Thank you for the stars.
+
 Claude Code plugin marketplace — an agent-teams-aware advanced software-engineering
 base set. 23 plugins for parallel agent orchestration, PR-to-merge ferrying,
 dependency migration, first-principles repo transformation, parallel code review,
