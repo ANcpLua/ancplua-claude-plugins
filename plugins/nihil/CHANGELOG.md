@@ -4,6 +4,14 @@ All notable changes to the Nihil plugin are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this plugin uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.3] - 2026-12-31
+
+### Fixed
+
+- **`/nihil-shiva` starts again.** 0.5.1 declared `const byFile` a second time in the same scope, which is a syntax
+  error, so the workflow did not run at all from 2026-07-17 on. `claude plugin validate` does not parse workflow
+  scripts and passed it.
+
 ## [0.5.2] - 2026-07-17
 
 Only verified work counts.

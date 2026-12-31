@@ -266,15 +266,15 @@ const executable = proven.filter(
 
 // One agent per file so candidates sharing a declaration file are applied as a
 // single coherent edit instead of stacked partial rewrites.
-const byFile = new Map()
+const editsByFile = new Map()
 for (const c of executable) {
   const file = c.file || c.location.split(':')[0]
-  if (!byFile.has(file)) byFile.set(file, [])
-  byFile.get(file).push(c)
+  if (!editsByFile.has(file)) editsByFile.set(file, [])
+  editsByFile.get(file).push(c)
 }
 
 const applied = []
-for (const [file, group] of byFile) {
+for (const [file, group] of editsByFile) {
   log(`applying ${group.length} verdict(s) in ${file}`)
   const result = await agent(
     `${DOCTRINE}
@@ -298,7 +298,7 @@ Report exactly what you changed (files + lines).`,
 // One verify agent runs the repository's own gates and reports git status, so
 // the EXECUTED banner carries evidence instead of prose.
 const verification = await agent(
-  `VERIFY-ONLY — do not fix anything, do not commit. The Execute phase just applied ${byFile.size} file-grouped edit pass(es) in this repository's working tree. Discover the repository's primary correctness gates (build/test/check commands from CLAUDE.md, AGENTS.md, README, or the CI workflow), run them, and report:
+  `VERIFY-ONLY — do not fix anything, do not commit. The Execute phase just applied ${editsByFile.size} file-grouped edit pass(es) in this repository's working tree. Discover the repository's primary correctness gates (build/test/check commands from CLAUDE.md, AGENTS.md, README, or the CI workflow), run them, and report:
 - \`git status --short\` (non-empty is EXPECTED — the applied edits are intentionally uncommitted; report it so the caller can see what changed)
 - each gate command you ran and its pass/fail outcome, with the failing output excerpt for any failure`,
   { label: 'shiva:verify-execute', phase: 'Execute' }
@@ -307,7 +307,7 @@ const verification = await agent(
 return `${manifest}
 
 ---
-EXECUTED ${byFile.size} file-grouped application pass(es) in the working tree:
+EXECUTED ${editsByFile.size} file-grouped application pass(es) in the working tree:
 ${applied.join('\n\n')}
 
 VERIFICATION (repository gates + git status, run post-apply):
